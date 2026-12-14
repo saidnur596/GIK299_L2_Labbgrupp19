@@ -1,4 +1,4 @@
-dagtemperatur: using System;
+ using System;
 using System.Globalization;
 
 namespace GIK299_L2_Labbgrupp19;
@@ -8,12 +8,12 @@ namespace GIK299_L2_Labbgrupp19;
 /// <summary>
 public class DagTemperatur
 {
-    public int Dag { get;}
-    public double Temperatur { get;}
+    public int Dag { get; }
+    public double Temperatur { get; }
         
     public DagTemperatur (int dag, double temperatur)
     {       
-        if(dag < 1 || dag > 31)
+        if (dag < 1 || dag > 31 )
         {
             throw new ArgumentOutOfRangeException(nameof(dag), "Dagen måste vara mellan 1 och 31");
         }

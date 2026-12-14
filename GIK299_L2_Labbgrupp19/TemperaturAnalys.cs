@@ -11,22 +11,40 @@ public class TemperaturAnalys
     public const int AntalDagarIMaj = 31;
     
     // Fast array på 31 platser: index motsvarar 1 maj och index 30 motsvarar 31 maj.
-    private readonly double {} temperaturer = new double {AntalDagarIMaj};
+    private readonly double[] temperaturer = new double[AntalDagarIMaj];
     private readonly Random slump = new Random();
     
     public TemperaturAnalys()
     {
-        GenereraSlumpadeTemperaturer();
-    }
-    
+        GenereraSlumpadeTemperaturer();}
+        public void VisaTemperaturer()
+        {
+            for (int i = 0; i < temperaturer.Length; i++)
+            {
+                Console.WriteLine($"Dag {i + 1}: {temperaturer[i]} °C");
+                }
+            }
+             public double beraknaMedeltemperatur()
+             
+             {
+                 double summa = 0;
+
+                 for (int i = 0; i < temperaturer.Length; i++)
+                 {
+                     summa += temperaturer[i];
+                 }
+
+                 return summa / temperaturer.Length;
+             }
     // Designval: Vi slumpar realistiska majtemperaturer (5,0-22,0 °C med en decimal
     // så att man slipper mata in 31 värden för hand vid varje test.
     public void GenereraSlumpadeTemperaturer()
     {
-        const double minTemp = 5,0;
+        const double minTemp = 5.0;
         const double MaxTemp = 22.0;
         for (int i = 0; i < temperaturer.Length; i++)
         { double temp = minTemp + slump.NextDouble() * (MaxTemp - minTemp);
-            temperaturer{i} = Math.Round(temp, 1, MidpointRounding.AwayFromZero);
+            temperaturer[i] = Math.Round(temp, 1, MidpointRounding.AwayFromZero);
         }
+    }
     }
