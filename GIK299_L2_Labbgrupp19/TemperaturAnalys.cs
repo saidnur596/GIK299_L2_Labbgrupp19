@@ -1,0 +1,32 @@
+using System;
+
+namespace GIK299_L2_Labbgrupp19;
+
+///<summary>
+/// Ansvarar för att lagra temperaturdata för alla 31 dagar i maj i en array
+/// och utföra anayserna utan användning av LINQ
+/// </summary>
+public class TemperaturAnalys
+{
+    public const int AntalDagarIMaj = 31;
+    
+    // Fast array på 31 platser: index motsvarar 1 maj och index 30 motsvarar 31 maj.
+    private readonly double {} temperaturer = new double {AntalDagarIMaj};
+    private readonly Random slump = new Random();
+    
+    public TemperaturAnalys()
+    {
+        GenereraSlumpadeTemperaturer();
+    }
+    
+    // Designval: Vi slumpar realistiska majtemperaturer (5,0-22,0 °C med en decimal
+    // så att man slipper mata in 31 värden för hand vid varje test.
+    public void GenereraSlumpadeTemperaturer()
+    {
+        const double minTemp = 5,0;
+        const double MaxTemp = 22.0;
+        for (int i = 0; i < temperaturer.Length; i++)
+        { double temp = minTemp + slump.NextDouble() * (MaxTemp - minTemp);
+            temperaturer{i} = Math.Round(temp, 1, MidpointRounding.AwayFromZero);
+        }
+    }
