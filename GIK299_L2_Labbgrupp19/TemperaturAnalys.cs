@@ -49,9 +49,33 @@ public class TemperaturAnalys
                      }
                  return hogsta;
              }
-              
-              public double HamtaLagstaTemperatur()
-              public void VisaDagarMedHogstaTemperatur()
+
+             public double HamtaLagstaTemperatur()
+             {
+                 double lagsta = temperaturer[0];
+                 for (int i = 1; i < temperaturer.Length; i++)
+                     {
+                         if (temperaturer[i] < lagsta)
+                         {
+                             lagsta = temperaturer[i];
+                     }
+                         
+                     }
+                 return lagsta;
+             }
+
+             public void VisaDagarMedLagstaTemperatur()
+             {
+                 double lagsta= HamtaLagstaTemperatur();
+                 for (int i = 0; i < temperaturer.Length; i++)
+                 {
+                     if (temperaturer[i] == lagsta)
+                     {
+                         Console.WriteLine($"Dag {i + 1} hade lägsta temperaturen: {lagsta:F1} °C");
+                         }
+                     }
+             }
+             public void VisaDagarMedHogstaTemperatur()
               {
                   double hogsta = HamtaHogstaTemperatur();
                   for (int i = 0; i < temperaturer.Length; i++)
