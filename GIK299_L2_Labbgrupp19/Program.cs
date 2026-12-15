@@ -10,5 +10,7 @@ internal class Program
         analys.VisaTemperaturer();
         double medel = analys.beraknaMedeltemperatur();
         Console.WriteLine ($"Medeltemperaturen i maj är {medel:F1} °C");
+        Console.WriteLine($"Högsta temperaturen i maj är {analys.HamtaHogstaTemperatur():F1} °C");
+        analys.VisaDagarMedHogstaTemperatur();
     }
 }

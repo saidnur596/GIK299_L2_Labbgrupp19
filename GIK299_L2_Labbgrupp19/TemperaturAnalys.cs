@@ -36,7 +36,34 @@ public class TemperaturAnalys
 
                  return summa / temperaturer.Length;
              }
-    // Designval: Vi slumpar realistiska majtemperaturer (5,0-22,0 °C med en decimal
+
+              public double HamtaHogstaTemperatur()
+             {
+                 double hogsta = temperaturer[0];
+                 for (int i =1; i <temperaturer.Length; i++)
+                 {
+                     if (temperaturer[i] > hogsta)
+                     {
+                         hogsta = temperaturer[i];
+                         }
+                     }
+                 return hogsta;
+             }
+              
+              public double HamtaLagstaTemperatur()
+              public void VisaDagarMedHogstaTemperatur()
+              {
+                  double hogsta = HamtaHogstaTemperatur();
+                  for (int i = 0; i < temperaturer.Length; i++)
+                  {
+                      if (temperaturer[i] == hogsta)
+                      {
+                          Console.WriteLine($"Dag {i + 1} hade högsta temperaturen: {hogsta:F1} °C");
+                          }
+                      }
+                  }
+              
+             // Designval: Vi slumpar realistiska majtemperaturer (5,0-22,0 °C med en decimal
     // så att man slipper mata in 31 värden för hand vid varje test.
     public void GenereraSlumpadeTemperaturer()
     {
