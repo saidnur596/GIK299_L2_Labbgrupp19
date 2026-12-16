@@ -75,6 +75,49 @@ public class TemperaturAnalys
                          }
                      }
              }
+             public double BeraknaMedian()
+             {
+                 double[] sorteradeTemperaturer = new double[temperaturer.Length];
+                 Array.Copy(temperaturer, sorteradeTemperaturer, temperaturer.Length);
+                 Array.Sort(sorteradeTemperaturer);
+                 int mitten = sorteradeTemperaturer.Length / 2;
+                 return sorteradeTemperaturer[mitten];
+             }
+
+             public void SorteraTemperaturer(bool stigande)
+             {
+                 double[] sorteradeTemperaturer = new double[temperaturer.Length];
+                 Array.Copy(temperaturer, sorteradeTemperaturer, temperaturer.Length);
+                 if (stigande)
+                 {
+                     Array.Sort(sorteradeTemperaturer);
+                 }
+                 else
+                 {
+                     
+                 
+                 Array.Sort(sorteradeTemperaturer);
+                 Array.Reverse(sorteradeTemperaturer);
+                 }
+
+                 for (int i = 0; i < sorteradeTemperaturer.Length; i++)
+                 {
+                     Console.WriteLine($"{sorteradeTemperaturer[i]:F1} °C");
+                 }  
+                 
+             }
+
+             public void VisaDagarOverTemperatur(double grans)
+             {
+                 for (int i = 0; i < temperaturer.Length; i++)
+                 {
+                     if (temperaturer[i] > grans)
+                     {
+                         Console.WriteLine($"Dag {i + 1}: {temperaturer[i]:F1} °C");
+                         
+                         }
+                         }
+             }
              public void VisaDagarMedHogstaTemperatur()
               {
                   double hogsta = HamtaHogstaTemperatur();
