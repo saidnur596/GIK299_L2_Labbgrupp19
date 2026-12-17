@@ -170,4 +170,41 @@ public class TemperaturAnalys
             temperaturer[i] = Math.Round(temp, 1, MidpointRounding.AwayFromZero);
         }
     }
+    public void VisaVanligasteTemperaturer()
+    {
+        int[] antalForekomster = new int [23];
+        
+        for (int i = 0; i < temperaturer.Length; i ++)
+        {
+            int grad = (int) Math.Round(temperaturer[i], MidpointRounding.AwayFromZero);
+            antalForekomster[grad]++;
+            }
+
+        int flestForekomster = 0;
+        for (int j = 0; j < antalForekomster.Length; j++)
+        {
+            if (antalForekomster[j] > flestForekomster)
+            {
+                flestForekomster = antalForekomster[j];
+            }
+        }
+
+        if (flestForekomster == 1)
+            {
+                Console.WriteLine("Ingen temperatur förekommer mer än en gång.");
+            }
+            else
+            {
+                Console.WriteLine("Vanligaste temperaturen:");
+                
+                for (int k = 0; k <antalForekomster.Length; k++)
+                {
+                    if (antalForekomster[k] == flestForekomster)
+                    {
+                        Console.WriteLine($"{k} °C förekommer {flestForekomster} gånger.");
+                    }
+                    }
+                
+            }
+        }
     }

@@ -41,5 +41,6 @@ internal class Program
             Console.WriteLine("Ogiltigt dagnummer. Försök ige");
             }
         analys.VisaTemperaturForDag(dag);
+        analys.VisaVanligasteTemperaturer();
     }
 }
