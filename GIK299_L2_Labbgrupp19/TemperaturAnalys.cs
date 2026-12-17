@@ -118,6 +118,35 @@ public class TemperaturAnalys
                          }
                          }
              }
+
+             public void VisaTemperaturForDag(int dag)
+             {
+                 if (dag < 1 || dag > AntalDagarIMaj)
+                 {
+                     Console.WriteLine("Ogiltigt dagnummer. Ange ett nummer mellan 1 och 31.");
+                     return;
+                 }
+
+                 int index = dag - 1;
+                 Console.WriteLine($"Dag {dag}: {temperaturer[index]:F1} °C");
+                 if (dag > 1)
+                 {
+                     Console.WriteLine($"Föregående dag ({dag - 1}): {temperaturer[index - 1]:F1} °C");
+                 }
+                 else
+                 {
+                     Console.WriteLine("Det finns ingen föregående dag.");
+                 }
+
+                 if (dag < AntalDagarIMaj)
+                 {
+                     Console.WriteLine($"Nästa dag ({dag + 1}) : {temperaturer[index + 1]:F1} °C");
+                 }
+                 else
+                 {
+                     Console.WriteLine("Det finns ingen nästa dag.");
+                 }
+             }
              public void VisaDagarMedHogstaTemperatur()
               {
                   double hogsta = HamtaHogstaTemperatur();

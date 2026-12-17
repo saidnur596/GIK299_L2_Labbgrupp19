@@ -28,6 +28,18 @@ internal class Program
         {
             Console.WriteLine("Ogiltig temperatur. Försök igen");
         }
-        
+        int dag;
+        while (true)
+        {
+            Console.Write("Ange dag (1-31): ");
+            if (int.TryParse(Console.ReadLine(), out dag) &&
+                dag >= 1 && dag <= 31)
+                {
+                break;
+                }
+
+            Console.WriteLine("Ogiltigt dagnummer. Försök ige");
+            }
+        analys.VisaTemperaturForDag(dag);
     }
 }
